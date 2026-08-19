@@ -1,232 +1,980 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, user-scalable=no,
-		initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600' rel='stylesheet' type='text/css'>
-    <link href="https://fonts.googleapis.com/css?family=Nanum+Gothic:400,700" rel="stylesheet">
-    <link rel="stylesheet" href="css/estilos.css">
-    <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Thasadith" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Sorts+Mill+Goudy" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Euphoria+Script" rel="stylesheet">
-    <title>Emanuel Baquero</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Emanuel Baquero — Sr. Data Engineer & Cloud Solutions Architect. Pipelines a escala en Azure, Databricks, Spark y Airflow. Buenos Aires, Argentina." />
+<meta name="author" content="Emanuel Nicolas Baquero" />
+<meta property="og:title" content="Emanuel Baquero · Data & AI Engineering" />
+<meta property="og:description" content="Del dato crudo al modelo en producción. Azure · Databricks · Spark · Airflow · Python." />
+<meta property="og:type" content="profile" />
+<title>Emanuel Baquero · Data &amp; AI Engineering</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23060912'/%3E%3Cpath d='M24 7L40 39H8L24 7Z' fill='none' stroke='%2300ffd9' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 18L33 35H15L24 18Z' fill='%2310d486'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{
+  /* ── superficie: tinta profunda, panel maquinado ── */
+  --bg-body:#080b12; --bg-body-rgb:8,11,18;
+  --bg-card:#10151f; --bg-card-rgb:16,21,31;
+  --bg-input:#0b0f18; --bg-input-rgb:11,15,24;
+  --text-main:#eef2f8; --text-muted:#97a3b8; --text-dim:#586478;
+  /* ── verde señal de-neón ── */
+  --accent-primary:#34ecae; --accent-primary-rgb:52,236,174; --accent-primary-dark:#19cf91;
+  --accent-secondary:#ffae3d; --accent-secondary-rgb:255,174,61;
+  --accent-danger:#ff5d73; --accent-danger-rgb:255,93,115;
+  --accent-celeste:#62cbff; --accent-celeste-rgb:98,203,255;
+  --accent-violet:#9d7bff; --accent-violet-rgb:157,123,255;
+  --card-grad-start:#141b28; --card-grad-end:#0e131d;
+  --glass-border:rgba(255,255,255,.07);
+  --hair:rgba(255,255,255,.09);
+  --grid-line:rgba(255,255,255,.022);
+  --chart-grid:rgba(255,255,255,.045);
+  --shadow-card:0 18px 40px -28px rgba(0,0,0,.9);
+  --shadow-pop:0 24px 60px -24px rgba(0,0,0,.85);
+  --font-display:'Space Grotesk','Outfit',system-ui,sans-serif;
+  --font-ui:'Outfit',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --radius:14px; --radius-sm:10px;
+}
+body.light{
+  --bg-body:#eceff4; --bg-body-rgb:236,239,244;
+  --bg-card:#ffffff; --bg-card-rgb:255,255,255;
+  --bg-input:#eef2f7; --bg-input-rgb:238,242,247;
+  --text-main:#0e1726; --text-muted:#475569; --text-dim:#8593a6;
+  --accent-primary:#10b981; --accent-primary-rgb:16,185,129; --accent-primary-dark:#059669;
+  --accent-celeste:#0ea5e9; --accent-celeste-rgb:14,165,233;
+  --accent-violet:#7c5cff; --accent-violet-rgb:124,92,255;
+  --card-grad-start:#ffffff; --card-grad-end:#f4f7fb;
+  --glass-border:rgba(15,23,42,.10);
+  --hair:rgba(15,23,42,.12);
+  --grid-line:rgba(15,23,42,.035);
+  --chart-grid:rgba(15,23,42,.06);
+  --shadow-card:0 16px 38px -30px rgba(15,23,42,.55);
+  --shadow-pop:0 22px 50px -24px rgba(15,23,42,.4);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  background:
+    radial-gradient(1100px 560px at 84% -10%, rgba(var(--accent-primary-rgb),.06) 0%, transparent 56%),
+    radial-gradient(880px 480px at -10% 2%, rgba(var(--accent-celeste-rgb),.05) 0%, transparent 56%),
+    var(--bg-body);
+  color:var(--text-main); font-family:var(--font-ui);
+  -webkit-font-smoothing:antialiased; line-height:1.45; min-height:100vh;
+  transition:background .4s ease,color .4s ease;
+}
+/* ── FIRMA: papel cuadriculado de instrumento, atenuado por una viñeta ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:40px 40px;
+  -webkit-mask-image:radial-gradient(135% 95% at 50% -8%,#000 0%,#000 52%,transparent 100%);
+  mask-image:radial-gradient(135% 95% at 50% -8%,#000 0%,#000 52%,transparent 100%);
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent-primary);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px 70px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:22px;top:12px;z-index:99;background:var(--bg-card);padding:10px 14px;border-radius:10px;border:1px solid var(--accent-primary)}
+
+/* ---------- NAVBAR ---------- */
+.navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 22px;margin-bottom:8px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  background:rgba(var(--bg-body-rgb),.74);border-bottom:1px solid var(--glass-border)}
+.navbar::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent 6%,rgba(var(--accent-primary-rgb),.55) 50%,transparent 94%);opacity:.5}
+.nav-left{display:flex;align-items:center;gap:13px;min-width:0}
+.nav-logo{width:34px;height:34px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(var(--accent-primary-rgb),.5))}
+.nav-title{font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:-.2px;white-space:nowrap}
+.nav-title .div{opacity:.4;font-weight:500;margin:0 8px}
+.nav-title .sub{color:var(--accent-primary-dark);font-weight:600;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.2px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.navlinks{display:flex;gap:4px;margin-right:4px}
+.navlinks a{font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted);text-decoration:none;padding:7px 10px;border-radius:8px;transition:color .2s,background .2s}
+.navlinks a:hover{color:var(--text-main);background:rgba(var(--accent-primary-rgb),.08)}
+.live{display:inline-flex;align-items:center;gap:9px;font-size:12px;color:var(--text-muted);font-family:var(--font-mono);
+  padding:6px 11px;border:1px solid var(--glass-border);border-radius:999px;background:rgba(var(--bg-card-rgb),.5);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent-primary);box-shadow:0 0 0 0 rgba(var(--accent-primary-rgb),.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-primary-rgb),.5)}70%{box-shadow:0 0 0 9px rgba(var(--accent-primary-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-primary-rgb),0)}}
+.btn{background:rgba(var(--bg-card-rgb),.55);border:1px solid var(--glass-border);color:var(--text-muted);
+  border-radius:10px;padding:8px 13px;font-family:var(--font-mono);font-size:12.5px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;transition:color .2s,border-color .2s,transform .12s,background .2s}
+.btn:hover{color:var(--text-main);border-color:rgba(var(--accent-primary-rgb),.45);transform:translateY(-1px);background:rgba(var(--accent-primary-rgb),.06)}
+.btn:active{transform:translateY(0)}
+.btn.solid{background:rgba(var(--accent-primary-rgb),.12);border-color:rgba(var(--accent-primary-rgb),.4);color:var(--accent-primary-dark)}
+
+/* ---------- SECTION HEADERS ---------- */
+.eyebrow{display:flex;align-items:center;gap:13px;margin:46px 2px 16px}
+.eyebrow .bar{width:4px;height:22px;border-radius:3px;background:var(--accent-primary);box-shadow:0 0 14px rgba(var(--accent-primary-rgb),.55);flex-shrink:0}
+.eyebrow h2{font-family:var(--font-display);font-size:17px;font-weight:700;margin:0;letter-spacing:-.1px}
+.eyebrow .hint{color:var(--text-dim);font-size:12px;font-family:var(--font-mono);margin-left:auto;letter-spacing:.3px;
+  padding:3px 9px;border:1px solid var(--glass-border);border-radius:7px;white-space:nowrap}
+
+/* ---------- CARDS / GRID ---------- */
+.grid{display:grid;gap:16px}
+.card{background:linear-gradient(165deg,var(--card-grad-start),var(--card-grad-end));
+  border:1px solid var(--glass-border);border-radius:var(--radius);padding:18px 19px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-card);transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,box-shadow .22s}
+.card:hover{transform:translateY(-3px);border-color:rgba(var(--accent-primary-rgb),.28);box-shadow:var(--shadow-pop)}
+/* FIRMA: marca de registro tipo blueprint */
+.card::after{content:'';position:absolute;top:9px;right:9px;width:13px;height:13px;pointer-events:none;
+  border-top:1.5px solid var(--hair);border-right:1.5px solid var(--hair);border-top-right-radius:3px;
+  transition:border-color .25s,box-shadow .25s}
+.card:hover::after{border-color:rgba(var(--accent-primary-rgb),.6);box-shadow:0 0 10px rgba(var(--accent-primary-rgb),.25)}
+.card .head{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.card .head .ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:rgba(var(--accent-primary-rgb),.10);color:var(--accent-primary-dark);flex-shrink:0;
+  border:1px solid rgba(var(--accent-primary-rgb),.18)}
+.card .head h3{font-family:var(--font-display);font-size:14.5px;font-weight:600;margin:0;letter-spacing:-.1px}
+.card .head .tag{margin-left:auto;font-size:11px;font-family:var(--font-mono);color:var(--text-dim)}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(16px)}
+.rv.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+
+/* ---------- HERO ---------- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:34px;align-items:stretch}
+.id-card{padding:30px 30px 26px}
+.id-kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent-primary-dark);display:flex;align-items:center;gap:9px}
+.id-kicker::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--accent-primary-rgb),.45),transparent)}
+.id-card h1{font-family:var(--font-display);font-size:clamp(30px,4.4vw,50px);line-height:1.02;letter-spacing:-1.6px;margin:16px 0 10px;font-weight:700}
+.id-card h1 em{font-style:normal;display:block;color:var(--text-dim)}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.role{font-family:var(--font-mono);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;
+  background:rgba(var(--bg-input-rgb),.7);border:1px solid var(--glass-border);color:var(--text-muted)}
+.role.p{color:var(--accent-primary-dark);border-color:rgba(var(--accent-primary-rgb),.3);background:rgba(var(--accent-primary-rgb),.09)}
+.pitch{color:var(--text-muted);font-size:15px;line-height:1.62;max-width:56ch;margin:0 0 12px}
+.pitch b{color:var(--text-main);font-weight:600}
+.geo{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);margin-bottom:20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+
+/* consola */
+.console{padding:0;display:flex;flex-direction:column;background:linear-gradient(165deg,#0d121c,#090d15)}
+body.light .console{background:linear-gradient(165deg,#111827,#0b1220)}
+.console::after{display:none}
+.term-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.term-bar .lamp{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.14)}
+.term-bar .lamp.on{background:var(--accent-primary);box-shadow:0 0 10px rgba(var(--accent-primary-rgb),.7)}
+.term-bar .path{font-family:var(--font-mono);font-size:11.5px;color:#6b7789;margin-left:6px;letter-spacing:.2px}
+.term{font-family:var(--font-mono);font-size:12.7px;line-height:1.95;padding:16px 18px 20px;margin:0;flex:1;
+  color:#c6d0de;white-space:pre-wrap;word-break:break-word;min-height:270px}
+.term .pr{color:var(--accent-primary)}
+.term .cm{color:#e7edf6}
+.term .ok{color:var(--accent-primary-dark)}
+.term .kw{color:var(--accent-celeste)}
+.term .am{color:var(--accent-secondary)}
+.term .vi{color:var(--accent-violet)}
+.term .mut{color:#6b7789}
+.caret{display:inline-block;width:8px;height:15px;background:var(--accent-primary);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- KPI STRIP ---------- */
+.kpis{grid-template-columns:repeat(6,1fr);margin-top:16px}
+.kpi{padding:15px 16px}
+.kpi::after{content:none}
+.kpi::before{content:'';position:absolute;left:0;top:0;height:100%;width:3px;background:var(--accent-primary)}
+.kpi.amber::before{background:var(--accent-secondary)} .kpi.violet::before{background:var(--accent-violet)}
+.kpi.blue::before{background:var(--accent-celeste)} .kpi.danger::before{background:var(--accent-danger)}
+.kpi .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-dim);font-weight:600;font-family:var(--font-mono)}
+.kpi .val{font-family:var(--font-mono);font-weight:700;font-size:24px;margin-top:8px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi .sfx{font-size:11.5px;color:var(--text-muted);margin-top:3px;font-family:var(--font-mono)}
+
+/* ---------- STACK ---------- */
+.stack-grid{grid-template-columns:repeat(4,1fr)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(var(--bg-input-rgb),.7);border:1px solid var(--glass-border);border-radius:var(--radius-sm);
+  padding:7px 11px;font-size:12px;font-family:var(--font-mono);color:var(--text-muted);transition:border-color .2s,transform .12s,color .2s}
+.chip:hover{border-color:rgba(var(--accent-primary-rgb),.35);transform:translateY(-1px);color:var(--text-main)}
+.chip.core{color:var(--accent-primary-dark);border-color:rgba(var(--accent-primary-rgb),.28);background:rgba(var(--accent-primary-rgb),.08)}
+.card .note{font-size:12.3px;color:var(--text-dim);font-family:var(--font-mono);margin:0 0 12px;line-height:1.6}
+
+/* ---------- DAG / TRAYECTORIA (firma) ---------- */
+.dag{position:relative;display:grid;gap:16px;padding-left:2px}
+.dag::before{content:'';position:absolute;left:16px;top:14px;bottom:26px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(var(--accent-primary-rgb),.85),rgba(var(--accent-celeste-rgb),.5) 45%,rgba(var(--accent-violet-rgb),.35) 78%,transparent);
+  opacity:.55}
+.dag .packet{position:absolute;left:11px;width:12px;height:12px;border-radius:50%;background:var(--accent-primary);
+  box-shadow:0 0 14px rgba(var(--accent-primary-rgb),.9);animation:flow 7.5s cubic-bezier(.5,0,.5,1) infinite;pointer-events:none}
+@keyframes flow{0%{top:6px;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:calc(100% - 30px);opacity:0}}
+.node{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;position:relative}
+.gutter{position:relative;height:100%;display:flex;justify-content:center;padding-top:20px}
+.diamond{width:13px;height:13px;transform:rotate(45deg);border-radius:3px;background:var(--bg-body);
+  border:2px solid var(--accent-celeste);box-shadow:0 0 0 5px rgba(var(--bg-body-rgb),1)}
+.node.live .diamond{border-color:var(--accent-primary);background:var(--accent-primary);box-shadow:0 0 0 5px rgba(var(--bg-body-rgb),1),0 0 16px rgba(var(--accent-primary-rgb),.8)}
+.node-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:4px}
+.node-head h3{font-family:var(--font-display);font-size:17px;font-weight:700;margin:0;letter-spacing:-.3px}
+.node-head .role-t{font-size:14px;color:var(--accent-primary-dark);font-weight:600}
+.node-head .when{margin-left:auto;font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);white-space:nowrap}
+.taskid{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);letter-spacing:.2px;margin-bottom:14px;
+  padding-bottom:12px;border-bottom:1px solid var(--glass-border)}
+.taskid .op{color:var(--accent-violet);opacity:.85}
+.bullets{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.bullets li{position:relative;padding-left:20px;font-size:13.6px;color:var(--text-muted);line-height:1.6}
+.bullets li::before{content:'';position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;
+  background:rgba(var(--accent-primary-rgb),.55);transform:rotate(45deg)}
+.bullets b{color:var(--text-main);font-weight:600}
+.bullets .metric{font-family:var(--font-mono);font-weight:700;color:var(--accent-primary-dark)}
+.badge{font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.6px;font-family:var(--font-mono)}
+.b-run{background:rgba(var(--accent-primary-rgb),.15);color:var(--accent-primary-dark)}
+.b-ok{background:rgba(var(--accent-celeste-rgb),.14);color:var(--accent-celeste)}
+
+/* ---------- CHARTS ---------- */
+.charts{grid-template-columns:1.35fr 1fr}
+.chartbox{position:relative;height:290px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.legend .it{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-muted);font-family:var(--font-mono)}
+.legend .sw{width:11px;height:11px;border-radius:3px}
+
+/* ---------- PROYECTOS ---------- */
+.proj-grid{grid-template-columns:repeat(3,1fr)}
+.proj{display:flex;flex-direction:column}
+.proj .body{flex:1}
+.proj p{font-size:13.4px;color:var(--text-muted);line-height:1.62;margin:0 0 12px}
+.proj .feat{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.proj .feat li{font-size:12.7px;color:var(--text-muted);font-family:var(--font-mono);display:flex;gap:9px;line-height:1.5}
+.proj .feat li::before{content:'▸';color:var(--accent-primary-dark);flex-shrink:0}
+.proj .foot{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.wide{grid-column:span 2}
+
+/* ---------- CERTS ---------- */
+.cert-grid{grid-template-columns:repeat(3,1fr)}
+.certlist{display:grid;gap:7px}
+.cert{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:var(--radius-sm);
+  background:rgba(var(--bg-input-rgb),.6);border:1px solid var(--glass-border);text-decoration:none;
+  font-size:12.7px;color:var(--text-muted);transition:border-color .2s,color .2s,transform .12s,background .2s}
+.cert:hover{border-color:rgba(var(--accent-primary-rgb),.4);color:var(--text-main);transform:translateX(3px);background:rgba(var(--accent-primary-rgb),.06)}
+.cert .arrow{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);opacity:0;transition:opacity .2s}
+.cert:hover .arrow{opacity:1;color:var(--accent-primary-dark)}
+.cert.static{cursor:default}
+.cert.static:hover{transform:none;border-color:var(--glass-border);background:rgba(var(--bg-input-rgb),.6)}
+.issuer{font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--text-dim);
+  font-weight:600;margin:0 0 10px}
+
+/* ---------- FORMACIÓN ---------- */
+.edu-grid{grid-template-columns:repeat(4,1fr)}
+.edu{padding:19px}
+.edu .deg{font-family:var(--font-display);font-size:15px;font-weight:600;margin:0 0 6px;line-height:1.3}
+.edu .inst{font-family:var(--font-mono);font-size:12px;color:var(--accent-primary-dark)}
+.edu .kind{font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px}
+
+/* ---------- CONTACTO ---------- */
+.contact{margin-top:46px;padding:34px 30px;text-align:center}
+.contact h2{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);letter-spacing:-.8px;margin:0 0 10px}
+.contact p{color:var(--text-muted);font-size:14.5px;max-width:52ch;margin:0 auto 22px;line-height:1.6}
+.contact .cta{justify-content:center}
+footer{text-align:center;padding:30px 22px 46px;color:var(--text-dim);font-family:var(--font-mono);font-size:11.5px;line-height:1.9}
+footer .sep{opacity:.4;margin:0 9px}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1150px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .stack-grid{grid-template-columns:repeat(2,1fr)}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .edu-grid{grid-template-columns:repeat(2,1fr)}
+  .navlinks{display:none}
+}
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .charts{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+}
+@media(max-width:680px){
+  .wrap{padding:0 15px 50px}
+  .navbar{padding:12px 15px}
+  .nav-title .sub{display:none}
+  .live{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .stack-grid,.proj-grid,.edu-grid{grid-template-columns:1fr}
+  .id-card{padding:24px 20px}
+  .node{grid-template-columns:26px 1fr;gap:10px}
+  .dag::before{left:12px} .dag .packet{left:7px}
+  .node-head .when{margin-left:0;width:100%}
+  .term{font-size:11.5px;min-height:220px}
+  .eyebrow .hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
-
 <body>
-    <header>
-        <div class="div_header">
-            <nav>
-                <ul class="menu">
-                    <li><a href="https://emanuelbaquero.com">Home</a></li>
-                    <li><a href="https://github.com/emanuelbaquero?tab=repositories">GitHub</a></li>
-                    <li><a href="https://hub.docker.com/u/emanuelbaq">DockerHub</a></li>
-                    <li><a href="https://drive.google.com/drive/folders/1XRPA700F2D_jwtboGCUVR9jZhp-0n1Y-?usp=sharing">Proyectos</a></li>
-                    <li><a href="https://www.linkedin.com/in/emanuel-nicolas-baquero-39aa7aa3/">Linkedin</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<a class="skip" href="#main">Ir al contenido</a>
 
+<nav class="navbar">
+  <div class="nav-left">
+    <svg class="nav-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M24 4L42 38H6L24 4Z" stroke="url(#lg)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M24 17L33 33H15L24 17Z" fill="url(#lg)" opacity="0.85"/>
+      <defs><linearGradient id="lg" x1="6" y1="4" x2="42" y2="38">
+        <stop stop-color="#34ecae"/><stop offset="1" stop-color="#19cf91"/></linearGradient></defs>
+    </svg>
+    <div class="nav-title">Emanuel Baquero<span class="div">·</span><span class="sub">Data &amp; AI Engineering</span></div>
+  </div>
+  <div class="nav-right">
+    <div class="navlinks">
+      <a href="#stack">Stack</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#certificaciones">Certificaciones</a>
+    </div>
+    <span class="live"><span class="dot"></span>Abierto a propuestas</span>
+    <button class="btn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema">☀︎ Tema</button>
+  </div>
+</nav>
 
-    <div class="contenedor" id="contenedor">
-        <a href="ultimas_coberturas.html">
-            <section class="tarjeta" id="info-next">
+<div class="wrap" id="main">
 
-
-                <section class="slider_info">
-                    <!-- Flechas del Slider -->
-
-                    <a href="#" id="info-next_" class="flecha-info siguiente"></a>
-
-                    <section class="informacion" id="informacion">
-                        <article id="info">
-                            <div class="slide active">
-                                <h1>EMANUEL BAQUERO</h1>
-                                <p class="pais">Desarrollador de Software</p>
-                                <p class="trabajo"></p>
-                                <p class="pais"><img class="bandera" src="img/bandera.png" alt="">Ciudad de Buenos Aires, Buenos Aires, Argentina</p>
-                            </div>
-                            <div class="slide">
-                                <h2 class="subtitulo">Sobre mí</h2>
-                                <p class="texto">
-                                    Me especializo en el Desarrollo de Software, orientado al Analisis e Investigacion de Datos.
-                                    Con experiencia en herramientas Forms y Reports con tecnologias Oracle. Desarrollando procesos y triggers de base de datos, experiencia en el mantenimiento de aplicaciones ERP con el lenguaje procedural PLSQL de Oracle.
-                                    Forme parte del equipo de Desarrollo ETL en PAMI, haciendo el mantenimiento de la base y creando procesos batch para la carga masiva al sistema con PLSQL y Shell Scripting.
-                                    Con experiencia en bases de datos SQL Server, desarrollos para diferentes proyectos del grupo OMINT, desarrollando con T-SQL.
-                                    Con estudios en Diseño Grafico, en la Universidad de Buenos Aires.
-                                    Ingenieria de Sistemas de Informacion, en la Universidad Tecnologica Nacional.
-                                    Y una maestria como Cientifico de Datos en Digital House, en el campo de la Ciencia de Datos
-                                </p>
-                            </div>
-
-                            <div class="slide">
-                                <h2 class="subtitulo">Skills Técnicos</h2>
-                                <p class="texto">
-
-                                    Bases de Datos Relacionales: Oracle, SQL Server
-                                    Lenguajes de Bases de Datos: PL-SQL, T-SQL
-                                    Manejo del paradigma orientado a objetos
-                                    Manejo del paradigma funcional
-                                    Lenguaje de Programacion mas utilizado: Python
-                                    Manejo de Librerias Pandas, Numpy, MatPlobLib, SKLearn, Scrappy, Vaex para el analisis y limpieza de datos, uso de machine learning para el aprendizaje supervisado y no supervisado de modelos estadisticos y predicciones de resultados por medio de algoritmos avanzados.
-                                    Conocimientos de Linux avanzados, Git, GitHub, Docker, Docker Compose, Docker Swarm, Kubernetes
-                                    Experiencia en el diseña y desarrollo de apis con flask-restful. Uso de librerias para el diseño de redes neuronales con PyTorch, Keras y TensorFlow
-                                    Uso de Sistemas operativos Ubuntu, Centos, Windows
-                                    Uso de Tecnologias Big Data, ambientes personalizado con Vaex (Jupyter Notebook) y ambientes basados en tecnologias Hadoop, Hdfs, Hive, Impala, Spark (PySpark, Scala). Entornos de Desarrollos Integrados utilizados, Toad, VS, IntelliJ Idea, PyCharm, NetBeans, Jupyter Notebook.
-                                    Lenguajes de Programacion(conocimientos intermedios): Java, C#, C++, Haskell, Scala, Javascript, Css, Html.
-                                </p>
-                            </div>
-
-
-
-                            <div class="slide">
-                                <h2 class="subtitulo">Certificaciones</h2>
-                                <p class="texto_especial">
-
-
-                                    <div class="logo_dh">
-                                        <img src="img/dh.jpg">
-                                    </div>
-
-
-                                    <a href="https://drive.google.com/uc?id=1cESWLveMi7EOIrKMpVbYqRJChszS57L-&export=download" style="text-decoration:none" target="_blank">
-                                <p class="curso_dataScience">Data Science</p>
-        </a>
-
-
-
-
-        <div class="logo_dh">
-            <img src="img/Coursera.png">
-        </div>
-
-        <a href="https://coursera.org/share/15a2fnFqk2QqN3gvc4xCiD2CTUeKQQFLdc" style="text-decoration:none" target="_blank">
-            <p class="curso_dataScience">AI Engineer</p>
-        </a>
-
-
-        <a href="https://coursera.org/share/c50917ceYQWiEcsnekW3TdVnveQGeMYJKg92i1" style="text-decoration:none" target="_blank"><p class="curso_dask">Machine Learning Python</p></a>
-        <a href="https://coursera.org/share/252ceb8ab2ed339239ff58798105afd4" style="text-decoration:none" target="_blank"><p class="curso_dask">Apache SparkML</p></a>
-        <a href="https://coursera.org/share/281af9200e2e46991fa3ae89ff9244d0" style="text-decoration:none" target="_blank"><p class="curso_dask">PyTorch</p></a>
-        <a href="https://coursera.org/share/d3feda5524858da8bebc8c663201edcd" style="text-decoration:none" target="_blank"><p class="curso_dask">Keras</p></a>
-        <a href="https://coursera.org/share/2a75f1eonNXcP49jrSKKjYzHqtjvMUacuatTrc" style="text-decoration:none" target="_blank"><p class="curso_dask">TensorFlow</p></a>
-        <a href="https://coursera.org/share/ecc48f8dd6f77d3a18c7f72065211797" style="text-decoration:none" target="_blank"><p class="curso_dask">Ai Capstone Project with DeepLearning </p></a>
-
-
-
-        <div class="logo_udemy">
-            <img src="img/udemy.jpg">
-        </div>
-
-        <a href="https://www.udemy.com/certificate/UC-ULKSIUQP/" style="text-decoration:none" target="_blank"><p class="curso_plsql">Curso Avanzado de PL-SQL</p></a>
-
-        <a href="https://www.udemy.com/certificate/UC-7G9KICBE/" style="text-decoration:none" target="_blank">
-            <p class="curso_linux">Curso Linux y Shell Script</p>
-        </a>
-
-        <a href="https://www.udemy.com/certificate/UC-e1a1fedc-9b98-4da3-9433-705e8bc4eda6/" style="text-decoration:none" target="_blank">
-            <p class="curso_git">Curso Git + GitHub</p>
-        </a>
-
-        <a href="https://www.udemy.com/certificate/UC-6f4237cc-dbd1-4019-a146-7f9e2aa56ab5/" style="text-decoration:none" target="_blank">
-            <p class="curso_docker">Curso Completo de Docker</p>
-        </a>
-
-        <a href="https://www.udemy.com/certificate/UC-66e3bc9a-0121-4fed-b4c3-de782d40a368/" style="text-decoration:none" target="_blank"><p class="curso_spark">Curso Apache Spark + Scala</p></a>
-
-        <a href="https://www.udemy.com/certificate/UC-d1859c27-8e78-4f01-ad1f-49765eb1517a/" style="text-decoration:none" target="_blank"><p class="curso_hadoop">Curso Hadoop Big Data desde Cero</p></a>
-
-        <a href="https://www.udemy.com/certificate/UC-13c28ca6-00aa-41ed-9387-ce9dbf3accff/" style="text-decoration:none" target="_blank"><p class="curso_sparkhadoop">Curso Practico Hadoop + Spark</p></a>
-
-        <a href="https://www.udemy.com/certificate/UC-c59343c6-99d2-4cf1-a02c-bad8c71f179b/" style="text-decoration:none" target="_blank"><p class="curso_dask">Scalable Data Analytics in Python With Dask</p></a>
-
-        <a href="https://www.udemy.com/certificate/UC-8e1f4361-69fd-4261-b225-3954275f42de/" style="text-decoration:none" target="_blank"><p class="curso_pyspark">Spark y Python con PySpark en AWS para Big Data</p></a>
-
-
-        </p>
-
-
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero">
+    <div class="card id-card">
+      <div class="id-kicker">Sr. Data Engineer · Buenos Aires</div>
+      <h1>Emanuel<br>Baquero <em>Nicolás</em></h1>
+      <div class="roles">
+        <span class="role p">Data Engineering</span>
+        <span class="role p">Cloud Architecture</span>
+        <span class="role">Machine Learning</span>
+        <span class="role">MLOps</span>
+        <span class="role">Data Visualization</span>
+      </div>
+      <p class="pitch">
+        Construyo el camino completo del dato: desde la <b>ingesta masiva</b> de sistemas legados
+        hasta el <b>modelo predictivo corriendo en producción</b>. Lo que me distingue es que además
+        lo hago <b>legible</b>: mi formación en Diseño Gráfico convierte pipelines complejos en
+        tableros que un comité directivo entiende en treinta segundos.
+      </p>
+      <div class="geo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        Ciudad Autónoma de Buenos Aires, Argentina · UTC-3
+      </div>
+      <div class="cta">
+        <a class="btn solid" href="mailto:baqueroemanuel@gmail.com">✉ Escribime</a>
+        <a class="btn" href="https://www.linkedin.com/in/emanuel-nicolas-baquero-39aa7aa3/" target="_blank" rel="noopener">in · LinkedIn</a>
+        <a class="btn" href="https://github.com/emanuelbaquero?tab=repositories" target="_blank" rel="noopener">⌥ GitHub</a>
+        <a class="btn" href="https://hub.docker.com/u/emanuelbaq" target="_blank" rel="noopener">⬢ DockerHub</a>
+      </div>
     </div>
 
-
-
-    <div class="slide">
-        <h2 class="subtitulo">Porfolio Personal</h2>
-        <p class="texto_especial">
-            <br><br>
-            <a href="https://drive.google.com/uc?id=1yWyBaYiQF1dhzMr3XgVOUIgQlBBiJ6x-&export=download" target="_blank">
-                <div class="logo_pdf">
-                    <img src="img/logo_pdf.png">
-                </div>
-
-        <p class="texto_especial">
-        </p>
-        </a>
-
-        </p>
-
-        <a href="http://modeloproperatti.herokuapp.com/" style="text-decoration:none" target="_blank">
-            <h5 class="modeloproperatti">Ver App Modelo Regresion Lineal Alquileres CABA</h5>
-        </a>
-
-        <a href="https://cantidadventascelulares.herokuapp.com/" style="text-decoration:none" target="_blank">
-            <h5 class="modeloproperatti">Ver App Modelo Clasificador Celulares MELI</h5>
-        </a>
+    <div class="card console">
+      <div class="term-bar">
+        <span class="lamp on"></span><span class="lamp"></span><span class="lamp"></span>
+        <span class="path">~/emanuelbaquero — zsh — 80×24</span>
+      </div>
+      <pre class="term" id="term" aria-label="Consola con resumen del perfil"></pre>
     </div>
+  </section>
 
+  <!-- ═══════════ KPIs ═══════════ -->
+  <section class="grid kpis" aria-label="Indicadores de carrera">
+    <div class="card kpi rv"><div class="lbl">En producción</div><div class="val" data-count="8" data-suffix=" años">0</div><div class="sfx">desde 2018</div></div>
+    <div class="card kpi blue rv"><div class="lbl">Migrado a cloud</div><div class="val" data-count="25" data-suffix=" TB">0</div><div class="sfx">on-prem → Azure</div></div>
+    <div class="card kpi violet rv"><div class="lbl">Carga sostenida</div><div class="val" data-count="500" data-suffix="K">0</div><div class="sfx">requests / hora</div></div>
+    <div class="card kpi amber rv"><div class="lbl">Reducción ETL</div><div class="val" data-count="60" data-suffix="%">0</div><div class="sfx">tiempos de carga</div></div>
+    <div class="card kpi blue rv"><div class="lbl">Organizaciones</div><div class="val" data-count="7" data-suffix="">0</div><div class="sfx">AR · PE · multinacional</div></div>
+    <div class="card kpi rv"><div class="lbl">Certificaciones</div><div class="val" data-count="17" data-suffix="+">0</div><div class="sfx">con link verificable</div></div>
+  </section>
 
+  <!-- ═══════════ STACK ═══════════ -->
+  <div class="eyebrow" id="stack"><span class="bar"></span><h2>Stack técnico</h2><span class="hint">herramientas en uso productivo</span></div>
+  <section class="grid stack-grid">
 
-
-
+    <article class="card rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span>
+        <h3>Cloud &amp; Big Data</h3><span class="tag">core</span>
+      </div>
+      <p class="note"># donde vive el volumen</p>
+      <div class="chips">
+        <span class="chip core">Azure Databricks</span><span class="chip core">Azure Data Factory</span>
+        <span class="chip core">PySpark</span><span class="chip">Spark / Scala</span>
+        <span class="chip">ADLS Gen2</span><span class="chip">Delta Lake</span>
+        <span class="chip">Snowflake</span><span class="chip">Hadoop · HDFS · Hive</span>
+        <span class="chip">AWS S3 · EC2 · EKS</span><span class="chip">AzureML</span>
+        <span class="chip">CloudWatch</span><span class="chip">Cloudera CDP</span>
+      </div>
     </article>
-    <div class="botones" id="botones"></div>
-    </section>
 
-    </section>
+    <article class="card rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></span>
+        <h3>Lenguajes &amp; Datos</h3><span class="tag">daily</span>
+      </div>
+      <p class="note"># de la query al modelo</p>
+      <div class="chips">
+        <span class="chip core">Python</span><span class="chip core">SQL</span>
+        <span class="chip core">PL/SQL</span><span class="chip">T-SQL</span>
+        <span class="chip">Shell Scripting</span><span class="chip">Pandas · NumPy</span>
+        <span class="chip">Scikit-learn</span><span class="chip">Vaex · Dask</span>
+        <span class="chip">Oracle</span><span class="chip">SQL Server</span>
+        <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span>
+        <span class="chip">Redis</span><span class="chip">Scala</span>
+      </div>
+    </article>
 
-    <section class="logos">
+    <article class="card rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 6l4 4M6 18l4-4M15 12h3"/></svg></span>
+        <h3>Orquestación &amp; DevOps</h3><span class="tag">infra</span>
+      </div>
+      <p class="note"># que corra solo, todos los días</p>
+      <div class="chips">
+        <span class="chip core">Apache Airflow</span><span class="chip core">Docker</span>
+        <span class="chip core">Kubernetes · AKS/EKS</span><span class="chip">Apache NiFi</span>
+        <span class="chip">Kafka</span><span class="chip">Azure DevOps</span>
+        <span class="chip">GitLab CI/CD</span><span class="chip">Terraform</span>
+        <span class="chip">Helm</span><span class="chip">Docker Swarm</span>
+        <span class="chip">Git · GitHub</span><span class="chip">Linux · Ubuntu/CentOS</span>
+      </div>
+    </article>
 
-        <div class="github">
-            <a href="https://github.com/emanuelbaquero" class="behance" target="_blank">
-                <img src="img/logo_git.png" alt="">
-                <p class="cuenta de git">
-                </p>
-            </a>
+    <article class="card rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4v1a4 4 0 010 8v1a4 4 0 01-8 0v-1a4 4 0 010-8V6a4 4 0 014-4z"/></svg></span>
+        <h3>IA, Backend &amp; Visual</h3><span class="tag">applied</span>
+      </div>
+      <p class="note"># el modelo servido y explicado</p>
+      <div class="chips">
+        <span class="chip core">TensorFlow</span><span class="chip core">PyTorch</span>
+        <span class="chip">Keras</span><span class="chip">Spark MLlib</span>
+        <span class="chip core">FastAPI</span><span class="chip">Flask · REST</span>
+        <span class="chip">Django</span><span class="chip">OAuth2</span>
+        <span class="chip">Power BI</span><span class="chip">Chart.js</span>
+        <span class="chip">Elastic · ELK</span><span class="chip">Whisper AI · FFmpeg</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ═══════════ TRAYECTORIA (DAG) ═══════════ -->
+  <div class="eyebrow" id="trayectoria"><span class="bar"></span><h2>Trayectoria</h2><span class="hint">graph view · 2018 → hoy</span></div>
+  <section class="dag">
+    <span class="packet" aria-hidden="true"></span>
+
+    <article class="node live">
+      <div class="gutter"><span class="diamond"></span></div>
+      <div class="card rv">
+        <div class="node-head">
+          <h3>Quilmes</h3><span class="role-t">Sr. Data Engineer</span>
+          <span class="badge b-run">RUNNING</span>
+          <span class="when">ene 2025 → hoy</span>
         </div>
-
-        <div class="docker">
-            <a href="https://hub.docker.com/u/emanuelbaq" class="behance" target="_blank">
-                <img src="img/logo_docker.png" alt="">
-                <p class="cuenta de docker">
-                </p>
-            </a>
-        </div>
-
-        <div class="linkedin">
-            <a href="https://www.linkedin.com/in/emanuel-nicolas-baquero-39aa7aa3/" class="behance" target="_blank">
-                <img src="img/logo_in.png" alt="">
-                <p class="cuenta de Linkedin">
-                </p>
-            </a>
-        </div>
-
-    </section>
-    </section>
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.0.0.min.js"></script>
-    <script src="js/main.js"></script>
-
-
-    <footer>
-        <ul>
-            <li><h6>Contacto</h6></li>
-            <li><h6>baqueroemanuel@gmail.com</h6></li>
+        <div class="taskid"><span class="op">task_id</span> = quilmes__cloud_migration_las &nbsp;|&nbsp; retries=0 &nbsp;|&nbsp; sla=met</div>
+        <ul class="bullets">
+          <li><b>Migración a escala cloud.</b> Lideré el traspaso crítico de <span class="metric">+15 TB</span> de datos históricos desde on-premise hacia Azure, orquestando flujos híbridos con Azure Data Factory y Apache NiFi.</li>
+          <li><b>Optimización de procesamiento.</b> Pipelines ETL paralelizados en PySpark sobre Databricks: <span class="metric">−60%</span> en tiempos de carga para las verticales de ventas y logística.</li>
+          <li><b>Arquitectura de Data Lake.</b> Diseñé un lake sobre ADLS Gen2 con particionamiento dinámico, mejorando el rendimiento de consultas analíticas y el consumo desde Power BI.</li>
         </ul>
-    </footer>
+        <div class="chips">
+          <span class="chip">Databricks</span><span class="chip">PySpark</span><span class="chip">ADF</span>
+          <span class="chip">NiFi</span><span class="chip">ADLS Gen2</span><span class="chip">Power BI</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="node">
+      <div class="gutter"><span class="diamond"></span></div>
+      <div class="card rv">
+        <div class="node-head">
+          <h3>Pi Consulting</h3><span class="role-t">Sr. Data Engineer</span>
+          <span class="badge b-ok">SUCCESS</span>
+          <span class="when">2022 → 2024</span>
+        </div>
+        <div class="taskid"><span class="op">task_id</span> = pi_consulting__end_to_end_azure &nbsp;|&nbsp; duration=2y</div>
+        <ul class="bullets">
+          <li><b>Ecosistema end-to-end.</b> Soluciones integrales sobre Azure Data Factory, integrando transformaciones en Databricks (PySpark/Scala) y AzureML para el despliegue de modelos productivos.</li>
+          <li><b>DevOps y automatización.</b> Automaticé el ciclo de vida de las aplicaciones con pipelines CI/CD en Azure DevOps, contenedores Docker y orquestación en Kubernetes.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Azure DevOps</span><span class="chip">AzureML</span><span class="chip">Kubernetes</span>
+          <span class="chip">Docker</span><span class="chip">Scala</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="node">
+      <div class="gutter"><span class="diamond"></span></div>
+      <div class="card rv">
+        <div class="node-head">
+          <h3>Yambal</h3><span class="role-t">Data Engineer · Proyecto minero (Perú)</span>
+          <span class="badge b-ok">SUCCESS</span>
+          <span class="when">2023</span>
+        </div>
+        <div class="taskid"><span class="op">task_id</span> = yambal__mining_ingestion &nbsp;|&nbsp; region=PE</div>
+        <ul class="bullets">
+          <li><b>Ingeniería de datos industrial.</b> Diseñé la arquitectura de ingesta para operaciones mineras a gran escala, asegurando integridad de la información en entornos de baja conectividad.</li>
+          <li><b>Visualización estratégica.</b> Tableros de control avanzados en Power BI alimentados por transformaciones en Databricks y Data Factory, para decisión en tiempo real.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Power BI</span><span class="chip">Databricks</span><span class="chip">ADF</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="node">
+      <div class="gutter"><span class="diamond"></span></div>
+      <div class="card rv">
+        <div class="node-head">
+          <h3>Telefónica</h3><span class="role-t">Cloud Data Engineer</span>
+          <span class="badge b-ok">SUCCESS</span>
+          <span class="when">2021 → 2023</span>
+        </div>
+        <div class="taskid"><span class="op">task_id</span> = telefonica__realtime_ingestion_api &nbsp;|&nbsp; throughput=500K/h</div>
+        <ul class="bullets">
+          <li><b>Ingesta de alta performance.</b> Arquitecturas de ingesta en tiempo real con APIs RESTful (FastAPI/Flask) e integración de OAuth2 para flujos de datos sensibles.</li>
+          <li><b>Escalabilidad en Kubernetes.</b> Microservicios sobre clústeres gestionados (AKS/EKS) escalando la ingesta hasta <span class="metric">+500K</span> solicitudes por hora.</li>
+          <li><b>Latencia.</b> <span class="metric">−40%</span> en tiempo de respuesta de las APIs vía caching con Redis y balanceo de carga avanzado.</li>
+          <li><b>Cultura DevOps.</b> CI/CD con GitLab y despliegue multicloud (Azure/AWS): <span class="metric">−25%</span> en tiempos de puesta en producción.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">FastAPI</span><span class="chip">Redis</span><span class="chip">AKS / EKS</span>
+          <span class="chip">GitLab CI</span><span class="chip">OAuth2</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="node">
+      <div class="gutter"><span class="diamond"></span></div>
+      <div class="card rv">
+        <div class="node-head">
+          <h3>Accenture</h3><span class="role-t">Cloud Data Engineer</span>
+          <span class="badge b-ok">SUCCESS</span>
+          <span class="when">2020 → 2022</span>
+        </div>
+        <div class="taskid"><span class="op">task_id</span> = accenture__dwh_modeling &nbsp;|&nbsp; volume=10TB</div>
+        <ul class="bullets">
+          <li><b>Migraciones estratégicas.</b> Migración de <span class="metric">+10 TB</span> desde entornos locales a Azure con stack híbrido NiFi + Data Factory.</li>
+          <li><b>Orquestación cloud native.</b> Flujos paralelizados en Apache Airflow para ingesta automatizada de APIs públicas, persistiendo en AWS S3 y MongoDB.</li>
+          <li><b>Arquitectura de información.</b> Lideré el modelado de Data Warehouses, estructurando esquemas complejos para tableros usados por C-Level.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Airflow</span><span class="chip">AWS S3</span><span class="chip">MongoDB</span>
+          <span class="chip">NiFi</span><span class="chip">Data Warehousing</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="node">
+      <div class="gutter"><span class="diamond"></span></div>
+      <div class="card rv">
+        <div class="node-head">
+          <h3>Cognition BI</h3><span class="role-t">Data Scientist &amp; Engineer</span>
+          <span class="badge b-ok">SUCCESS</span>
+          <span class="when">2020 → 2022</span>
+        </div>
+        <div class="taskid"><span class="op">task_id</span> = cognition__computer_vision_rt &nbsp;|&nbsp; model=cnn</div>
+        <ul class="bullets">
+          <li><b>Computer vision en tiempo real.</b> Lideré el desarrollo y despliegue de un sistema de IA con redes neuronales (TensorFlow) para detección automatizada de temperatura y uso de elementos de seguridad, con backend en Django.</li>
+          <li><b>Infraestructura de inferencia.</b> Microservicios sobre AWS EC2 en contenedores Docker, con observabilidad y alertas vía Amazon CloudWatch.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">TensorFlow</span><span class="chip">Django</span><span class="chip">AWS EC2</span>
+          <span class="chip">CloudWatch</span><span class="chip">Docker</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="node">
+      <div class="gutter"><span class="diamond"></span></div>
+      <div class="card rv">
+        <div class="node-head">
+          <h3>BP4 / Open Solutions</h3><span class="role-t">Desarrollador ETL</span>
+          <span class="badge b-ok">SUCCESS</span>
+          <span class="when">2018 → 2020</span>
+        </div>
+        <div class="taskid"><span class="op">task_id</span> = bp4__legacy_etl_reengineering &nbsp;|&nbsp; upstream=root</div>
+        <ul class="bullets">
+          <li><b>Automatización de ingesta.</b> Scripts complejos en Shell Scripting y PL/SQL para cargas masivas sobre motores Oracle.</li>
+          <li><b>Optimización de performance.</b> Re-ingeniería de procesos ETL legados: <span class="metric">−45%</span> en tiempos de ejecución y mejor consistencia de los datos productivos.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Oracle</span><span class="chip">PL/SQL</span><span class="chip">Shell Scripting</span>
+          <span class="chip">Forms &amp; Reports</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ═══════════ IMPACTO ═══════════ -->
+  <div class="eyebrow" id="impacto"><span class="bar"></span><h2>Impacto medido</h2><span class="hint">métricas declaradas por proyecto</span></div>
+  <section class="grid charts">
+    <article class="card rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
+        <h3>Reducciones entregadas</h3><span class="tag">% de mejora</span>
+      </div>
+      <div class="chartbox"><canvas id="impactChart"></canvas></div>
+    </article>
+
+    <article class="card rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg></span>
+        <h3>Cobertura de dominio</h3><span class="tag">autoevaluación</span>
+      </div>
+      <div class="chartbox"><canvas id="radarChart"></canvas></div>
+    </article>
+  </section>
+
+  <!-- ═══════════ PROYECTOS ═══════════ -->
+  <div class="eyebrow" id="proyectos"><span class="bar"></span><h2>Proyectos propios</h2><span class="hint">fuera del horario de oficina</span></div>
+  <section class="grid proj-grid">
+
+    <article class="card proj wide rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 17H3l9-17z"/><path d="M12 9l4.5 8.5h-9L12 9z" fill="currentColor" opacity=".4"/></svg></span>
+        <h3>DeltaFlow Platform</h3><span class="tag">2025 → hoy · lead dev</span>
+      </div>
+      <div class="body">
+        <p>Plataforma propietaria de procesamiento distribuido y orquestación de Machine Learning, optimizada para el ecosistema Delta Lake. Es mi banco de pruebas: todo lo que valido acá termina siendo criterio de diseño en proyectos productivos.</p>
+        <ul class="feat">
+          <li>Motor SQL propio + interfaz de monitoreo en Flask con telemetría en vivo de tablas Delta dentro de entornos containerizados.</li>
+          <li>Copilot integrado que genera Notebooks de Databricks y DAGs de Airflow: <strong>+40%</strong> de productividad de desarrollo.</li>
+          <li>Pipeline de subtitulado automático con Whisper AI y FFmpeg embebido en DAGs de Airflow.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip core">Python</span><span class="chip core">PySpark</span><span class="chip">Airflow</span>
+          <span class="chip">Docker</span><span class="chip">Flask</span><span class="chip">OpenAI API</span>
+          <span class="chip">DeepSeek / Llama 3</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card proj rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></span>
+        <h3>Libros técnicos</h3><span class="tag">autor</span>
+      </div>
+      <div class="body">
+        <p>Escribo sobre lo que construyo, en castellano rioplatense y con sistemas reales como caso de estudio de punta a punta.</p>
+        <ul class="feat">
+          <li><strong>El Aprendizaje de las Máquinas</strong> — Machine Learning aplicado.</li>
+          <li><strong>La Autonomía de las Máquinas</strong> — Programación Orientada a Agentes (25 capítulos).</li>
+        </ul>
+      </div>
+      <div class="foot">
+        <a class="btn" href="https://ebdigitalworks.gumroad.com" target="_blank" rel="noopener">Ver los libros ↗</a>
+      </div>
+    </article>
+
+    <article class="card proj rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+        <h3>Portfolio &amp; repos</h3><span class="tag">público</span>
+      </div>
+      <div class="body">
+        <p>Código, imágenes de contenedores y documentación de proyectos anteriores, abiertos para revisar.</p>
+        <ul class="feat">
+          <li>Repositorios de data engineering y ML en GitHub.</li>
+          <li>Imágenes propias publicadas en DockerHub.</li>
+          <li>Carpeta de proyectos y portfolio en PDF.</li>
+        </ul>
+      </div>
+      <div class="foot">
+        <a class="btn" href="https://github.com/emanuelbaquero?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1XRPA700F2D_jwtboGCUVR9jZhp-0n1Y-?usp=sharing" target="_blank" rel="noopener">Proyectos ↗</a>
+        <a class="btn" href="https://drive.google.com/uc?id=1yWyBaYiQF1dhzMr3XgVOUIgQlBBiJ6x-&amp;export=download" target="_blank" rel="noopener">Portfolio PDF ↓</a>
+      </div>
+    </article>
+
+    <article class="card proj rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+        <h3>Modelos desplegados</h3><span class="tag">archivo · 2020</span>
+      </div>
+      <div class="body">
+        <p>Primeros modelos que puse online como aplicaciones web, del tiempo de la maestría en Data Science.</p>
+        <ul class="feat">
+          <li>Regresión lineal para estimar alquileres en CABA (dataset Properati).</li>
+          <li>Clasificador de publicaciones de celulares en Mercado Libre.</li>
+        </ul>
+      </div>
+      <div class="foot">
+        <a class="btn" href="http://modeloproperatti.herokuapp.com/" target="_blank" rel="noopener">Alquileres CABA ↗</a>
+        <a class="btn" href="https://cantidadventascelulares.herokuapp.com/" target="_blank" rel="noopener">Clasificador MELI ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ═══════════ CERTIFICACIONES ═══════════ -->
+  <div class="eyebrow" id="certificaciones"><span class="bar"></span><h2>Certificaciones</h2><span class="hint">click para verificar cada una</span></div>
+  <section class="grid cert-grid">
+
+    <article class="card rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 13L7 22l5-3 5 3-1.5-9"/></svg></span>
+        <h3>Coursera · IBM</h3><span class="tag">7 cursos</span>
+      </div>
+      <p class="issuer">Serie AI Engineer</p>
+      <div class="certlist">
+        <a class="cert" href="https://coursera.org/share/15a2fnFqk2QqN3gvc4xCiD2CTUeKQQFLdc" target="_blank" rel="noopener">AI Engineer <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://coursera.org/share/c50917ceYQWiEcsnekW3TdVnveQGeMYJKg92i1" target="_blank" rel="noopener">Machine Learning con Python <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://coursera.org/share/252ceb8ab2ed339239ff58798105afd4" target="_blank" rel="noopener">Apache Spark ML <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://coursera.org/share/281af9200e2e46991fa3ae89ff9244d0" target="_blank" rel="noopener">PyTorch <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://coursera.org/share/d3feda5524858da8bebc8c663201edcd" target="_blank" rel="noopener">Keras <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://coursera.org/share/2a75f1eonNXcP49jrSKKjYzHqtjvMUacuatTrc" target="_blank" rel="noopener">TensorFlow <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://coursera.org/share/ecc48f8dd6f77d3a18c7f72065211797" target="_blank" rel="noopener">AI Capstone con Deep Learning <span class="arrow">verificar ↗</span></a>
+      </div>
+    </article>
+
+    <article class="card rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7l10-4 10 4-10 4L2 7z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+        <h3>Udemy</h3><span class="tag">9 cursos</span>
+      </div>
+      <p class="issuer">Infraestructura y Big Data</p>
+      <div class="certlist">
+        <a class="cert" href="https://www.udemy.com/certificate/UC-8e1f4361-69fd-4261-b225-3954275f42de/" target="_blank" rel="noopener">Spark y Python con PySpark en AWS <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://www.udemy.com/certificate/UC-66e3bc9a-0121-4fed-b4c3-de782d40a368/" target="_blank" rel="noopener">Apache Spark + Scala <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://www.udemy.com/certificate/UC-13c28ca6-00aa-41ed-9387-ce9dbf3accff/" target="_blank" rel="noopener">Hadoop + Spark práctico <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://www.udemy.com/certificate/UC-d1859c27-8e78-4f01-ad1f-49765eb1517a/" target="_blank" rel="noopener">Hadoop Big Data desde cero <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://www.udemy.com/certificate/UC-c59343c6-99d2-4cf1-a02c-bad8c71f179b/" target="_blank" rel="noopener">Scalable Data Analytics con Dask <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://www.udemy.com/certificate/UC-6f4237cc-dbd1-4019-a146-7f9e2aa56ab5/" target="_blank" rel="noopener">Curso completo de Docker <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://www.udemy.com/certificate/UC-7G9KICBE/" target="_blank" rel="noopener">Linux y Shell Script <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://www.udemy.com/certificate/UC-ULKSIUQP/" target="_blank" rel="noopener">PL/SQL avanzado <span class="arrow">verificar ↗</span></a>
+        <a class="cert" href="https://www.udemy.com/certificate/UC-e1a1fedc-9b98-4da3-9433-705e8bc4eda6/" target="_blank" rel="noopener">Git + GitHub <span class="arrow">verificar ↗</span></a>
+      </div>
+    </article>
+
+    <article class="card rv">
+      <div class="head">
+        <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <h3>Vendor &amp; academia</h3><span class="tag">acreditado</span>
+      </div>
+      <p class="issuer">Cloud, plataforma y datos</p>
+      <div class="certlist">
+        <a class="cert" href="https://drive.google.com/uc?id=1cESWLveMi7EOIrKMpVbYqRJChszS57L-&amp;export=download" target="_blank" rel="noopener">Data Science · Digital House <span class="arrow">verificar ↗</span></a>
+        <span class="cert static">Microsoft Certified: Azure Data Engineer</span>
+        <span class="cert static">Designing Data Lakes on AWS</span>
+        <span class="cert static">Cloudera CDP · Essentials</span>
+        <span class="cert static">Cloudera CDP · Machine Learning</span>
+        <span class="cert static">Cloudera CDP · Data Warehouse</span>
+        <span class="cert static">Cloudera CDP · Private Cloud Fundamentals</span>
+        <span class="cert static">MongoDB · Replica Set &amp; Cluster Admin</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ═══════════ FORMACIÓN ═══════════ -->
+  <div class="eyebrow" id="formacion"><span class="bar"></span><h2>Formación</h2><span class="hint">técnica + visual</span></div>
+  <section class="grid edu-grid">
+    <article class="card edu rv">
+      <div class="kind">Maestría</div>
+      <p class="deg">Data Science</p>
+      <div class="inst">Digital House</div>
+    </article>
+    <article class="card edu rv">
+      <div class="kind">Especialización</div>
+      <p class="deg">Data Scientist Professional</p>
+      <div class="inst">Digital House</div>
+    </article>
+    <article class="card edu rv">
+      <div class="kind">Grado</div>
+      <p class="deg">Ingeniería en Sistemas de Información</p>
+      <div class="inst">UTN · Universidad Tecnológica Nacional</div>
+    </article>
+    <article class="card edu rv">
+      <div class="kind">Grado</div>
+      <p class="deg">Diseño Gráfico</p>
+      <div class="inst">UBA · Universidad de Buenos Aires</div>
+    </article>
+  </section>
+
+  <!-- ═══════════ CONTACTO ═══════════ -->
+  <section class="card contact rv">
+    <h2>¿Tenés un pipeline que no escala?</h2>
+    <p>Trabajo con equipos que necesitan mover volumen, ordenar su plataforma de datos o llevar un modelo de la notebook a producción. Contame el problema.</p>
+    <div class="cta">
+      <a class="btn solid" href="mailto:baqueroemanuel@gmail.com">baqueroemanuel@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/emanuel-nicolas-baquero-39aa7aa3/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/emanuelbaquero?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  Emanuel Nicolás Baquero <span class="sep">·</span> Sr. Data Engineer <span class="sep">·</span> Buenos Aires, Argentina<br>
+  Construido a mano · HTML + CSS + Chart.js · sin frameworks
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── tema ───────────────────────────────────────────── */
+  var themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', function(){
+    document.body.classList.toggle('light');
+    themeBtn.textContent = document.body.classList.contains('light') ? '☾ Tema' : '☀︎ Tema';
+    repaintCharts();
+  });
+
+  /* ── consola tipeada ────────────────────────────────── */
+  var LINES = [
+    '<span class="pr">$</span> <span class="cm">whoami</span>',
+    '<span class="ok">emanuel-baquero</span>  ::  Sr. Data Engineer / Cloud Solutions Architect',
+    '',
+    '<span class="pr">$</span> <span class="cm">cat stack.json</span>',
+    '{',
+    '  <span class="kw">"cloud"</span>       : [<span class="am">"Azure"</span>, <span class="am">"AWS"</span>, <span class="am">"Databricks"</span>, <span class="am">"Snowflake"</span>],',
+    '  <span class="kw">"procesamiento"</span>: [<span class="am">"PySpark"</span>, <span class="am">"Spark"</span>, <span class="am">"Hadoop"</span>],',
+    '  <span class="kw">"orquestacion"</span> : [<span class="am">"Airflow"</span>, <span class="am">"ADF"</span>, <span class="am">"NiFi"</span>, <span class="am">"Kubernetes"</span>],',
+    '  <span class="kw">"modelos"</span>     : [<span class="am">"TensorFlow"</span>, <span class="am">"PyTorch"</span>, <span class="am">"scikit-learn"</span>]',
+    '}',
+    '',
+    '<span class="pr">$</span> <span class="cm">./perfil --resumen</span>',
+    '<span class="vi">→</span> ingesta masiva, modelado y despliegue de modelos en producción',
+    '<span class="vi">→</span> diseño gráfico de base: los tableros se leen, no se descifran',
+    '<span class="vi">→</span> castellano y inglés técnico · Buenos Aires, UTC-3',
+    '',
+    '<span class="pr">$</span> <span class="cm">status --disponibilidad</span>',
+    '<span class="ok">● abierto a propuestas</span>  <span class="mut">— escribime abajo</span>',
+    '<span class="pr">$</span> <span class="caret"></span>'
+  ];
+  var term = document.getElementById('term');
+  if(reduce){
+    term.innerHTML = LINES.join('\n');
+  } else {
+    var li = 0, buf = '';
+    (function typeLine(){
+      if(li >= LINES.length) return;
+      var line = LINES[li], plainLen = line.replace(/<[^>]*>/g,'').length;
+      var shown = 0;
+      var speed = plainLen ? Math.max(9, 260/Math.max(plainLen,1)) : 0;
+      (function typeChar(){
+        // revelamos por caracteres visibles, respetando etiquetas completas
+        var out = '', vis = 0, i = 0;
+        while(i < line.length && vis < shown){
+          if(line[i] === '<'){ var j = line.indexOf('>', i); out += line.slice(i, j+1); i = j+1; }
+          else { out += line[i]; i++; vis++; }
+        }
+        if(vis >= plainLen) out = line;
+        term.innerHTML = buf + out;
+        if(shown < plainLen){ shown++; setTimeout(typeChar, speed); }
+        else { buf += line + '\n'; li++; setTimeout(typeLine, line === '' ? 60 : 170); }
+      })();
+    })();
+  }
+
+  /* ── contadores KPI ─────────────────────────────────── */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count')),
+        sfx = el.getAttribute('data-suffix') || '', t0 = null, dur = 1100;
+    if(reduce){ el.textContent = target + sfx; return; }
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0)/dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * e) + sfx;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ── reveal on scroll ───────────────────────────────── */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      en.target.classList.add('in');
+      var v = en.target.querySelector('[data-count]');
+      if(v && !v.dataset.done){ v.dataset.done = '1'; animateCount(v); }
+      io.unobserve(en.target);
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  /* ── charts ─────────────────────────────────────────── */
+  var charts = [];
+  function tok(v){ return getComputedStyle(document.body).getPropertyValue(v).trim(); }
+
+  function buildCharts(){
+    if(typeof Chart === 'undefined') return;
+    var primary = tok('--accent-primary') || '#34ecae',
+        celeste = tok('--accent-celeste') || '#62cbff',
+        violet  = tok('--accent-violet')  || '#9d7bff',
+        amber   = tok('--accent-secondary')|| '#ffae3d',
+        muted   = tok('--text-muted') || '#97a3b8',
+        dim     = tok('--text-dim') || '#586478',
+        gridc   = tok('--chart-grid') || 'rgba(255,255,255,.045)';
+
+    Chart.defaults.font.family = "'JetBrains Mono', ui-monospace, monospace";
+    Chart.defaults.font.size = 11;
+    Chart.defaults.color = muted;
+
+    var c1 = document.getElementById('impactChart');
+    charts.push(new Chart(c1, {
+      type:'bar',
+      data:{
+        labels:[
+          ['Carga ETL','Quilmes'],
+          ['ETL legado','BP4'],
+          ['Latencia API','Telefónica'],
+          ['Productividad','DeltaFlow'],
+          ['Time-to-prod','Telefónica']
+        ],
+        datasets:[{
+          label:'% de mejora',
+          data:[60,45,40,40,25],
+          backgroundColor:[primary,celeste,violet,amber,celeste],
+          borderRadius:6, borderSkipped:false, barPercentage:.62, categoryPercentage:.78
+        }]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        animation: reduce ? false : {duration:1100, easing:'easeOutCubic'},
+        plugins:{legend:{display:false},
+          tooltip:{callbacks:{label:function(ctx){return ctx.parsed.y + '% de mejora';}}}},
+        scales:{
+          y:{beginAtZero:true, max:70, grid:{color:gridc, drawBorder:false},
+             ticks:{color:dim, callback:function(v){return v + '%';}}},
+          x:{grid:{display:false, drawBorder:false}, ticks:{color:muted, font:{size:10}}}
+        }
+      }
+    }));
+
+    var c2 = document.getElementById('radarChart');
+    charts.push(new Chart(c2, {
+      type:'radar',
+      data:{
+        labels:['Data Engineering','Cloud & DevOps','Bases de datos','ML / IA','Visualización','Backend & APIs'],
+        datasets:[{
+          label:'Cobertura',
+          data:[95,88,92,78,85,80],
+          borderColor:primary,
+          backgroundColor:'rgba(52,236,174,.16)',
+          pointBackgroundColor:primary, pointBorderColor:'transparent',
+          pointRadius:4, borderWidth:2, tension:.1
+        }]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        animation: reduce ? false : {duration:1100},
+        plugins:{legend:{display:false}},
+        scales:{r:{
+          beginAtZero:true, max:100, ticks:{display:false, stepSize:25},
+          grid:{color:gridc}, angleLines:{color:gridc},
+          pointLabels:{color:muted, font:{size:10.5}}
+        }}
+      }
+    }));
+  }
+  function repaintCharts(){
+    charts.forEach(function(c){ c.destroy(); });
+    charts = [];
+    buildCharts();
+  }
+  if(document.readyState === 'complete') buildCharts();
+  else window.addEventListener('load', buildCharts);
+  window.repaintCharts = repaintCharts;
+})();
+</script>
 </body>
 </html>
